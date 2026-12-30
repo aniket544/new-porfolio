@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import PillNav from './components/PillNav';
-import Lanyard from './components/Lanyarda/Lanyard';
+
 import SideRays from './components/SideRays';
 import About from './components/About';
 import Work from './components/Work'
 import Contact from './components/Contact';
 import TechDockSection from './components/TechDockSection';
-
+import Lanyard from './components/lanyard/lanyard';
 const greetings = [
   { text: 'Hello', lang: 'en', fontFamily: 'Kanit, sans-serif' },
   { text: 'नमस्ते', lang: 'hi', fontFamily: '"Noto Sans Devanagari", sans-serif' },
