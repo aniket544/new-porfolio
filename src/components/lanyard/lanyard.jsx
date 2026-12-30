@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, extend, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer, useGLTF, useTexture } from '@react-three/drei';
@@ -21,6 +22,9 @@ const EMPTY_TEXTURE =
 const FRONT_UV_RECT = { x: 0, y: 0, width: 0.5, height: 0.755 };
 const BACK_UV_RECT = { x: 0.5, y: 0, width: 0.5, height: 0.757 };
 
+useGLTF.preload(cardGLB);
+useTexture.preload(lanyardTexture);
+
 export default function Lanyard({
   position = [0, 0, 16],
   gravity = [0, -40, 0],
@@ -43,26 +47,35 @@ export default function Lanyard({
   }, []);
 
   return (
-    <div className="relative flex h-[280px] w-full items-center justify-center overflow-hidden sm:h-[360px] lg:h-[600px]">
+    <div className="relative flex h-[280px] w-full touch-none items-center justify-center overflow-hidden sm:h-[360px] lg:h-[600px]">
       <Canvas
         camera={{ position, fov }}
         dpr={[1, isMobile ? 1.5 : 2]}
         gl={{ alpha: transparent, antialias: true }}
+        style={{ touchAction: 'none' }}
         onCreated={({ gl }) =>
           gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)
         }
       >
         <ambientLight intensity={Math.PI * 0.4} />
-        <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
-          <Band
-            isMobile={isMobile}
-            frontImage={frontImage}
-            backImage={backImage}
-            imageFit={imageFit}
-            bandImage={bandImage}
-            bandWidth={bandWidth}
-          />
-        </Physics>
+        <Suspense
+          fallback={
+            <Suspense fallback={<CardColorFallback />}>
+              <CardImageFallback image={frontImage} />
+            </Suspense>
+          }
+        >
+          <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
+            <Band
+              isMobile={isMobile}
+              frontImage={frontImage}
+              backImage={backImage}
+              imageFit={imageFit}
+              bandImage={bandImage}
+              bandWidth={bandWidth}
+            />
+          </Physics>
+        </Suspense>
         <Environment blur={0.85}>
           <Lightformer
             intensity={1.5}
@@ -95,6 +108,30 @@ export default function Lanyard({
         </Environment>
       </Canvas>
     </div>
+  );
+}
+
+function CardImageFallback({ image }) {
+  const texture = useTexture(image || EMPTY_TEXTURE);
+
+  return (
+    <group position={[0, 4, 0]}>
+      <mesh position={[2, 0, 0]}>
+        <planeGeometry args={[1.6, 2.25]} />
+        <meshBasicMaterial map={texture} />
+      </mesh>
+    </group>
+  );
+}
+
+function CardColorFallback() {
+  return (
+    <group position={[0, 4, 0]}>
+      <mesh position={[2, 0, 0]}>
+        <planeGeometry args={[1.6, 2.25]} />
+        <meshBasicMaterial color="#292929" />
+      </mesh>
+    </group>
   );
 }
 
@@ -288,10 +325,13 @@ function Band({
             onPointerOver={() => setHovered(true)}
             onPointerOut={() => setHovered(false)}
             onPointerUp={(event) => {
+              event.stopPropagation();
               event.target.releasePointerCapture(event.pointerId);
               setDragged(false);
             }}
+            onPointerCancel={() => setDragged(false)}
             onPointerDown={(event) => {
+              event.stopPropagation();
               event.target.setPointerCapture(event.pointerId);
               setDragged(
                 new THREE.Vector3()

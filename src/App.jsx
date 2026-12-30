@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import PillNav from './components/PillNav';
 
@@ -7,7 +7,7 @@ import About from './components/About';
 import Work from './components/Work'
 import Contact from './components/Contact';
 import TechDockSection from './components/TechDockSection';
-import Lanyard from './components/lanyard/lanyard';
+const Lanyard = lazy(() => import('./components/lanyard/lanyard'));
 const greetings = [
   { text: 'Hello', lang: 'en', fontFamily: 'Kanit, sans-serif' },
   { text: 'नमस्ते', lang: 'hi', fontFamily: '"Noto Sans Devanagari", sans-serif' },
@@ -128,13 +128,30 @@ Always curious. Always creating. Always learning.
           
           {/* Right Large Scale Lanyard Card Component */}
           <div className="lg:col-span-5 w-full flex justify-center lg:justify-end items-center order-1 lg:order-2 h-[280px] sm:h-[360px] lg:h-[600px] -translate-y-10 sm:-translate-y-16 lg:-translate-y-30">
-            <Lanyard 
-              frontImage="/my-photo1.png" 
-              backImage="/my-photo.png" 
-              imageFit="cover" 
-              position={[0, 0, 13]}
-              fov={22} 
-            />
+            <Suspense
+              fallback={
+                <div
+                  aria-hidden="true"
+                  className="flex h-full w-full items-center justify-center"
+                >
+                  <img
+                    src="/lanyard-front.jpg"
+                    alt=""
+                    decoding="async"
+                    fetchPriority="high"
+                    className="h-[72%] w-auto rounded-xl border border-white/10 object-cover shadow-[0_16px_50px_rgba(0,0,0,0.55)]"
+                  />
+                </div>
+              }
+            >
+              <Lanyard
+                frontImage="/lanyard-front.jpg"
+                backImage="/my-photo.png"
+                imageFit="cover"
+                position={[0, 0, 13]}
+                fov={22}
+              />
+            </Suspense>
           </div>
 
         </div>
