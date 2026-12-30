@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import PillNav from './components/PillNav';
-import Lanyard from './components/lanyard/lanyard';
+import Lanyard from './components/Lanyarda/Lanyard';
 import SideRays from './components/SideRays';
 import About from './components/About';
 import Work from './components/Work'
