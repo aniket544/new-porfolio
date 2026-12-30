@@ -1,91 +1,201 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Check, Copy, Mail, Phone } from 'lucide-react';
+
+const EMAIL = 'aniketsingh73842@gmail.com';
+const PHONE = '+91 9958482409';
+const PHONE_LINK = '+919958482409';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('');
+  const reduceMotion = useReducedMotion();
+  const [copyState, setCopyState] = useState('idle');
+  const resetCopyTimer = useRef(null);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+  useEffect(
+    () => () => {
+      if (resetCopyTimer.current) window.clearTimeout(resetCopyTimer.current);
+    },
+    [],
+  );
+
+  const showCopyState = (state) => {
+    setCopyState(state);
+    if (resetCopyTimer.current) window.clearTimeout(resetCopyTimer.current);
+    resetCopyTimer.current = window.setTimeout(
+      () => setCopyState('idle'),
+      2400,
     );
-    setStatus('Opening your email client...');
-    window.location.href = `mailto:contact@ovincodex.com?subject=${subject}&body=${body}`;
+  };
+
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(EMAIL);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = EMAIL;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        if (!copied) throw new Error('Clipboard copy was not available');
+      }
+
+      showCopyState('copied');
+    } catch (error) {
+      console.error('Unable to copy the contact email', error);
+      showCopyState('error');
+    }
   };
 
   return (
-    <section id="contact" className="min-h-screen bg-[#09090b] border-t border-zinc-900/60 py-24 px-6 md:px-16 flex items-center justify-center font-mono">
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
-        {/* Left Information Block (Takes 5 Columns) */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="text-zinc-600 text-xs tracking-widest uppercase">// 04. Data Transmission</div>
-          <h3 className="text-3xl md:text-4xl font-bold tracking-tighter text-white uppercase leading-none">
-            Start A <br />Project Node.
-          </h3>
-          <p className="text-zinc-400 font-sans text-xs leading-relaxed max-w-sm">
-            Have an architecture layout, a custom CRM pipeline, or a high-performance system engine to build? Reach out directly through the data terminal or secure email routing.
+    <section
+      id="contact"
+      className="relative isolate overflow-hidden border-t border-white/[0.06] bg-[#09090b] px-5 py-24 sm:px-8 md:px-12 md:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-56 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(78,91,130,0.12),transparent_68%)] blur-3xl"
+      />
+
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <motion.div
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{
+            duration: reduceMotion ? 0.15 : 0.6,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="lg:col-span-5"
+        >
+          <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+            04 <span className="mx-2 text-zinc-700">/</span> Get in touch
           </p>
-          
-          <div className="space-y-2 text-xs text-zinc-500">
-            <div><span className="text-zinc-700">ROUTING //</span> contact@ovincodex.com</div>
-            <div><span className="text-zinc-700">LOCATION //</span> India // Global Remote</div>
-          </div>
-        </div>
-
-        {/* Right Input Terminal Form (Takes 7 Columns) */}
-        <form onSubmit={handleSubmit} className="lg:col-span-7 w-full space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <label className="text-[10px] text-zinc-600 uppercase tracking-wider">// Identification / Name</label>
-              <input 
-                type="text" 
-                required
-                className="w-full bg-black border border-zinc-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-zinc-750 transition-colors font-sans"
-                placeholder="Your name or organization"
-                value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-[10px] text-zinc-600 uppercase tracking-wider">// Routing / Email</label>
-              <input 
-                type="email" 
-                required
-                className="w-full bg-black border border-zinc-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-zinc-750 transition-colors font-sans"
-                placeholder="name@domain.com"
-                value={formData.email}
-                onChange={(e) => setFormData({...formData, email: e.target.value})}
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-[10px] text-zinc-600 uppercase tracking-wider">// Scope Details / Message</label>
-            <textarea 
-              rows="5"
-              required
-              className="w-full bg-black border border-zinc-900 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-zinc-750 transition-colors font-sans resize-none"
-              placeholder="Describe the system framework or project objectives..."
-              value={formData.message}
-              onChange={(e) => setFormData({...formData, message: e.target.value})}
-            />
-          </div>
-
-          <button 
-            type="submit"
-            className="w-full sm:w-auto px-8 py-3 bg-white text-black font-bold text-xs uppercase rounded-xl hover:bg-zinc-200 transition-colors cursor-pointer block text-center"
+          <h2 className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] text-white sm:text-5xl md:text-6xl">
+            Let&apos;s create
+            <span className="block text-zinc-500">something together.</span>
+          </h2>
+          <p className="mt-6 max-w-md text-sm leading-7 text-zinc-400 sm:text-base">
+            Have a project in mind, want to collaborate, or just say hello?
+            I&apos;d love to hear what you&apos;re working on.
+          </p>
+          <motion.a
+            href={`mailto:${EMAIL}?subject=${encodeURIComponent("Let's talk")}`}
+            whileHover={reduceMotion ? undefined : { y: -2 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+            className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            Initiate Connection  
-          </button>
-          {status && (
-            <p role="status" className="text-[11px] text-zinc-500">
-              {status}
-            </p>
-          )}
-        </form>
+            Let&apos;s talk
+            <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.8} />
+          </motion.a>
+        </motion.div>
 
+        <div className="flex flex-col gap-3 lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: reduceMotion ? 0.15 : 0.6,
+              delay: reduceMotion ? 0 : 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            whileHover={reduceMotion ? undefined : { y: -3 }}
+            className="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors duration-300 hover:border-white/[0.16] hover:bg-white/[0.04] sm:gap-5 sm:p-5"
+          >
+            <a
+              href={`mailto:${EMAIL}`}
+              className="flex min-w-0 flex-1 items-center gap-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:gap-5"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-zinc-300 transition-colors group-hover:text-white sm:size-12">
+                <Mail aria-hidden="true" size={19} strokeWidth={1.7} />
+              </span>
+              <span className="min-w-0">
+                <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                  Email
+                </span>
+                <span className="block break-all text-sm font-medium text-zinc-100 sm:text-base">
+                  {EMAIL}
+                </span>
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              aria-label={
+                copyState === 'copied'
+                  ? 'Email copied to clipboard'
+                  : copyState === 'error'
+                    ? 'Copy failed. Use the email link instead.'
+                    : 'Copy email address'
+              }
+              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-white/[0.08] px-3 text-xs text-zinc-400 transition-colors hover:border-white/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4"
+            >
+              {copyState === 'copied' ? (
+                <Check aria-hidden="true" size={15} />
+              ) : (
+                <Copy aria-hidden="true" size={15} />
+              )}
+              <span className="hidden sm:inline">
+                {copyState === 'copied'
+                  ? 'Copied'
+                  : copyState === 'error'
+                    ? 'Copy failed'
+                    : 'Copy'}
+              </span>
+            </button>
+          </motion.div>
+
+          <motion.a
+            href={`tel:${PHONE_LINK}`}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: reduceMotion ? 0.15 : 0.6,
+              delay: reduceMotion ? 0 : 0.16,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            whileHover={reduceMotion ? undefined : { y: -3 }}
+            className="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors duration-300 hover:border-white/[0.16] hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-5 sm:p-5"
+          >
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-zinc-300 transition-colors group-hover:text-white sm:size-12">
+              <Phone aria-hidden="true" size={19} strokeWidth={1.7} />
+            </span>
+            <span className="min-w-0">
+              <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                Phone
+              </span>
+              <span className="block text-sm font-medium text-zinc-100 sm:text-base">
+                {PHONE}
+              </span>
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              size={17}
+              strokeWidth={1.7}
+              className="ml-auto shrink-0 text-zinc-600 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200"
+            />
+          </motion.a>
+
+          <p
+            role="status"
+            aria-live="polite"
+            className={`min-h-5 px-1 pt-1 text-xs ${
+              copyState === 'error' ? 'text-rose-300' : 'text-zinc-400'
+            }`}
+          >
+            {copyState === 'copied'
+              ? 'Email copied to clipboard.'
+              : copyState === 'error'
+                ? 'Could not copy automatically. Use the email link instead.'
+                : ''}
+          </p>
+        </div>
       </div>
     </section>
   );
