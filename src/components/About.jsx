@@ -79,7 +79,10 @@ const RevealParagraph = () => {
     target: containerRef,
     offset: ['start 0.8', 'end 0.2'],
   });
-  const characters = paragraph.split('');
+  const words = paragraph.split(' ');
+  const wordOffsets = words.map(
+    (_, wordIndex) => words.slice(0, wordIndex).join(' ').length + wordIndex,
+  );
 
   return (
     <p
@@ -87,15 +90,24 @@ const RevealParagraph = () => {
       className="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px]"
       style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
     >
-      {characters.map((character, index) => (
-        <RevealCharacter
-          key={`${character}-${index}`}
-          character={character}
-          index={index}
-          totalChars={characters.length}
-          progress={scrollYProgress}
-        />
-      ))}
+      {words.map((word, wordIndex) => {
+        return (
+          <span key={`${word}-${wordIndex}`}>
+            <span className="inline-block whitespace-nowrap">
+              {word.split('').map((character, index) => (
+                <RevealCharacter
+                  key={`${wordIndex}-${index}`}
+                  character={character}
+                  index={wordOffsets[wordIndex] + index}
+                  totalChars={paragraph.length}
+                  progress={scrollYProgress}
+                />
+              ))}
+            </span>
+            {wordIndex < words.length - 1 ? ' ' : null}
+          </span>
+        );
+      })}
     </p>
   );
 };
@@ -113,7 +125,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative min-h-screen bg-[#0C0C0C] px-5 sm:px-8 md:px-10 py-20 flex flex-col items-center justify-center translate-y-25"
+      className="relative mt-7 min-h-screen bg-[#0C0C0C] px-5 py-20 flex flex-col items-center justify-center sm:px-8 lg:mt-25 md:px-10"
     >
       <motion.img
         src={moonIcon}
@@ -129,7 +141,7 @@ const About = () => {
         src={objectIcon}
         alt=""
         aria-hidden="true"
-        className="absolute z-0 bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] w-[100px] sm:w-[140px] md:w-[180px] h-auto"
+        className="absolute z-0 bottom-[8%] left-[3%] hidden h-auto w-[100px] sm:left-[6%] sm:block sm:w-[140px] md:left-[10%] md:w-[180px]"
         initial={{ opacity: 0, x: -80, y: 0 }}
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true, margin: '50px', amount: 0 }}
@@ -149,7 +161,7 @@ const About = () => {
         src={groupIcon}
         alt=""
         aria-hidden="true"
-        className="absolute z-0 bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] w-[130px] sm:w-[170px] md:w-[220px] h-auto"
+        className="absolute z-0 bottom-[8%] right-[3%] hidden h-auto w-[130px] sm:right-[6%] sm:block sm:w-[170px] md:right-[10%] md:w-[220px]"
         initial={{ opacity: 0, x: 80, y: 0 }}
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true, margin: '50px', amount: 0 }}

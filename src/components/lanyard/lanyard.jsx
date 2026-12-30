@@ -38,7 +38,7 @@ export default function Lanyard({
   }, []);
 
   return (
-    <div className="relative w-full h-[500px] md:h-[600px] flex justify-center items-center overflow-hidden">
+    <div className="relative flex h-[280px] w-full items-center justify-center overflow-hidden sm:h-[360px] lg:h-[600px]">
       <Canvas
         camera={{ position: position, fov: fov }}
         dpr={[1, isMobile ? 1.5 : 2]}

@@ -38,7 +38,7 @@ export default function TechDockSection() {
   return (
     <section
       aria-label="Technology stack"
-      className="relative z-30 -mt-[72px] mb-[-72px] h-[144px] sm:-mt-[80px] sm:mb-[-80px] sm:h-[160px] md:-mt-[90px] md:mb-[-90px] md:h-[180px] flex items-center justify-center overflow-visible px-1 sm:px-4 pointer-events-auto"
+      className="relative z-30 flex h-[144px] items-center justify-center overflow-visible px-1 pointer-events-auto sm:h-[160px] sm:px-4 lg:-mt-[90px] lg:mb-[-90px] lg:h-[180px]"
     >
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[120px] w-[min(94%,1100px)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(70,120,220,0.26)_0%,rgba(75,85,180,0.13)_34%,rgba(12,12,12,0)_72%)] blur-xl" />
       <ToolDock

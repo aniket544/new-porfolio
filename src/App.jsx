@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import PillNav from './components/PillNav';
-import Lanyard from './components/Lanyard/Lanyard';
+import Lanyard from './components/lanyard/lanyard';
 import SideRays from './components/SideRays';
 import About from './components/About';
 import Work from './components/Work'
@@ -64,7 +64,7 @@ function App() {
       <PillNav items={navMenuItems} activeHref={activeSection} />
       
       {/* Home / Hero Section */}
-     <section id="home" className="min-h-[calc(100vh-70px)] pt-16 flex items-center px-6 md:px-16 max-w-7xl mx-auto w-full relative box-border">
+     <section id="home" className="min-h-[calc(100vh-70px)] pt-16 flex items-start px-6 md:px-16 max-w-7xl mx-auto w-full relative box-border lg:items-center">
   
   {/* FORCE FULL WRAPPER FOR WEBGL SIDE RAYS */}
   <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
@@ -127,7 +127,7 @@ Always curious. Always creating. Always learning.
           </div>
           
           {/* Right Large Scale Lanyard Card Component */}
-          <div className="lg:col-span-5 w-full flex justify-center lg:justify-end items-center order-1 lg:order-2 h-[500px] md:h-[600px] -translate-y-30">
+          <div className="lg:col-span-5 w-full flex justify-center lg:justify-end items-center order-1 lg:order-2 h-[280px] sm:h-[360px] lg:h-[600px] -translate-y-10 sm:-translate-y-16 lg:-translate-y-30">
             <Lanyard 
               frontImage="/my-photo1.png" 
               backImage="/my-photo.png" 
