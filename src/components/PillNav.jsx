@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { Download } from 'lucide-react';
 
 const PillNav = ({
   items,
@@ -163,6 +164,15 @@ const PillNav = ({
         </ul>
       </div>
 
+      <a
+        href="/tech/Aniket%20Kumar%20Resume%20(1).pdf"
+        download="Aniket Kumar Resume.pdf"
+        className="hidden md:inline-flex items-center gap-2 rounded-full border border-zinc-700/80 bg-white px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-black transition-colors hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <Download size={14} aria-hidden="true" />
+        Download Resume
+      </a>
+
       {/* Mobile Menu Button */}
       <button
         ref={hamburgerRef}
@@ -191,6 +201,19 @@ const PillNav = ({
               </a>
             </li>
           ))}
+          <li className="pt-1">
+            <a
+              href="/tech/Aniket%20Kumar%20Resume%20(1).pdf"
+              download="Aniket Kumar Resume.pdf"
+              className="flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-mono font-semibold tracking-wider text-black transition-colors hover:bg-zinc-200"
+              onClick={() => {
+                if (isMobileMenuOpen) toggleMobileMenu();
+              }}
+            >
+              <Download size={15} aria-hidden="true" />
+              Download Resume
+            </a>
+          </li>
         </ul>
       </div>
     </div>

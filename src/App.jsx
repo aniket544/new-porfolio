@@ -7,6 +7,8 @@ import About from './components/About';
 import Work from './components/Work'
 import Contact from './components/Contact';
 import TechDockSection from './components/TechDockSection';
+import HalftoneWordmarkFooter from './components/HalftoneWordmarkFooter';
+// import { DivOrigami } from './components/ui/animated-logo-rolodex';
 const Lanyard = lazy(() => import('./components/lanyard/lanyard'));
 const greetings = [
   { text: 'Hello', lang: 'en', fontFamily: 'Kanit, sans-serif' },
@@ -157,9 +159,21 @@ Always curious. Always creating. Always learning.
         </div>
       </section>
         <TechDockSection />
+        {/* <DivOrigami /> */}
         <About />
         <Work />
         <Contact />
+        <HalftoneWordmarkFooter
+          wordmark="ANIKET"
+          label="ANIKET"
+          height="450px"
+          meta={`Frontend Developer · ©${new Date().getFullYear()}`}
+          columns={[
+            { title: 'Explore', links: [{ label: 'About', href: '#about' }, { label: 'Projects', href: '#work' }] },
+            { title: 'Contact', links: [{ label: 'Email', href: 'mailto:aniketsingh73842@gmail.com' }, { label: 'Phone', href: 'tel:+919958482409' }] },
+            { title: 'Connect', links: [{ label: 'Get in touch', href: '#contact' }] },
+          ]}
+        />
     </div>
   );
 }
